@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Infinity Medical Technology">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="24" fill="#0f172a" />
+  <path d="M36 36h48v48H36z" fill="url(#gradient)" opacity="0.18" />
+  <path d="M40 40h40v40H40z" fill="none" stroke="#a7f3d0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M60 34c20 0 34 14 34 34s-14 34-34 34-34-14-34-34 14-34 34-34z" fill="none" stroke="#22c55e" stroke-width="10" />
+</svg>

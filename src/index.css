@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: 255 255 255;
+  --color-background-secondary: 248 250 252;
+  --color-foreground: 15 23 42;
+  --color-foreground-secondary: 100 116 139;
+  --color-border: 226 232 240;
+  --color-primary: 20 184 166;
+  --color-primary-hover: 13 148 136;
+  --color-secondary: 30 212 191;
+  --color-accent: 234 179 8;
+  --color-success: 34 197 94;
+  --color-warning: 245 158 11;
+  --color-error: 239 68 68;
+  --color-card: 255 255 255;
+  --color-card-hover: 248 250 252;
+  --color-shadow: 0 0 0 / 0.08;
+}
+
+.dark {
+  --color-background: 15 23 42;
+  --color-background-secondary: 30 41 59;
+  --color-foreground: 248 250 252;
+  --color-foreground-secondary: 148 163 184;
+  --color-border: 51 65 85;
+  --color-primary: 20 184 166;
+  --color-primary-hover: 13 148 136;
+  --color-secondary: 30 212 191;
+  --color-accent: 234 179 8;
+  --color-success: 34 197 94;
+  --color-warning: 245 158 11;
+  --color-error: 239 68 68;
+  --color-card: 30 41 59;
+  --color-card-hover: 51 65 85;
+  --color-shadow: 0 0 0 / 0.3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  background: radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 30%),
+    linear-gradient(135deg, #020817 0%, #07192f 55%, #0f1b34 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app-root {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.app-page-content {
+  transition: margin 0.25s ease, max-width 0.25s ease;
+  margin-left: 0;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .app-page-content {
+    margin-left: 16rem;
+    max-width: calc(100% - 16rem);
+  }
+}
+
+body.sidebar-collapsed .app-page-content {
+  margin-left: 5rem;
+  max-width: calc(100% - 5rem);
+}
+
+body.sidebar-collapsed .sidebar {
+  width: 5rem !important;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-background-secondary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-primary));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-primary-hover));
+}
+
+*:focus-visible {
+  outline: 3px solid rgb(var(--color-primary));
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+}
+
+/* Enhanced focus indicators for better keyboard navigation visibility */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2);
+}
+
+/* Focus-visible for form elements */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: rgb(var(--color-primary));
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+}
+
+/* Keyboard navigation visual indicator */
+:focus-within {
+  --tw-ring-color: rgb(20, 184, 166);
+}
+
+/* Skip to main content link (for screen readers and keyboard users) */
+.skip-to-main {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: rgb(var(--color-primary));
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  font-weight: 600;
+  z-index: 9999;
+}
+
+.skip-to-main:focus-visible {
+  top: 0;
+  outline: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgb(var(--color-border));
+  border-top: 2px solid rgb(var(--color-primary));
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-lg {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+}
+
+@keyframes skeleton {
+  0% {
+    background-position: -200px 0;
+  }
+
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgb(var(--color-background-secondary)) 25%, rgb(var(--color-border)) 50%, rgb(var(--color-background-secondary)) 75%);
+  background-size: 200px 100%;
+  animation: skeleton 1.5s infinite;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-transparent;
+}
+
+.btn-primary {
+  @apply bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500 shadow-sm;
+}
+
+.btn-secondary {
+  @apply bg-slate-700 text-slate-100 hover:bg-slate-600 focus:ring-slate-500 shadow-sm;
+}
+
+.btn-danger {
+  @apply bg-error-600 text-white hover:bg-error-700 focus:ring-error-500 shadow-sm;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-secondary-400 hover:text-foreground hover:bg-secondary-200/60 dark:hover:bg-secondary-700/70 focus:ring-primary-500;
+}
+
+/* Enhanced button focus states for accessibility */
+.btn:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Ensure buttons have sufficient touch target size for mobile accessibility (WCAG 2.1 Level AAA) */
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.input-field,
+.form-input,
+.form-select {
+  @apply w-full rounded-2xl border border-slate-300 bg-slate-100/90 px-4 py-3 text-foreground transition duration-200 placeholder:text-secondary-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20;
+}
+
+.form-select {
+  @apply appearance-none bg-slate-100/90;
+}
+
+.card {
+  @apply bg-slate-950 border border-slate-800 rounded-[1.25rem] p-6 shadow-soft-dark transition-all duration-300 hover:shadow-glow;
+}
+
+.card-header {
+  @apply border-b border-slate-300 dark:border-slate-700 pb-4 mb-4;
+}
+
+/* Reusable card hover effect for all dashboard boxes */
+.card-hover {
+  @apply transition-all duration-300 ease-out;
+}
+
+.card-hover:hover {
+  @apply transform scale-[1.03] border-primary-500 shadow-glow;
+}
