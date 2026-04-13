@@ -151,6 +151,10 @@ module.exports = {
         'slide-in': 'slideIn 0.3s ease-out',
         'bounce-subtle': 'bounceSubtle 2s infinite',
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'shake': 'shake 0.4s ease-in-out',
+        'pop': 'pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'pulse-once': 'pulseOnce 0.5s ease-out',
+        'fade-in-up': 'fadeInUp 0.6s ease-out',
       },
       keyframes: {
         fadeIn: {
@@ -164,6 +168,23 @@ module.exports = {
         bounceSubtle: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-5px)' },
+        },
+        shake: {
+          '0%, 100%': { transform: 'translateX(0)' },
+          '25%': { transform: 'translateX(-5px)' },
+          '75%': { transform: 'translateX(5px)' },
+        },
+        pop: {
+          '0%': { transform: 'scale(0.95)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+        pulseOnce: {
+          '0%': { opacity: '1' },
+          '100%': { opacity: '1' },
+        },
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
       transitionDuration: {

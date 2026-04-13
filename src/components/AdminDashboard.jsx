@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useProfile } from '../contexts/ProfileContext';
+import { clearUserData } from '../utils/userDataManager';
 import Navbar from './Navbar';
 import { Activity, CalendarDays, Users, ShieldCheck, BarChart3, FileText } from 'lucide-react';
 import HealthMetricsChart from './HealthMetricsChart';
@@ -59,7 +60,7 @@ export default function AdminDashboard() {
   const { profile } = useProfile();
 
   const handleLogout = () => {
-    sessionStorage.removeItem('user');
+    clearUserData();
     navigate('/');
   };
 

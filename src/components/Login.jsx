@@ -1,34 +1,99 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { loginUser } from '../utils/userAuth';
+import { validation } from '../utils/profileValidation';
 import logo from '../images/logo.png';
 
 export default function Login() {
-  const [username, setUsername] = useState('');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('');
-  const [error, setError] = useState('');
+  const [role, setRole] = useState('patient'); // Default role
+  const [errors, setErrors] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+
+  const roles = [
+    { id: 'patient', label: 'Patient', icon: '👤' },
+    { id: 'doctor', label: 'Doctor', icon: '👨‍⚕️' },
+    { id: 'staff', label: 'Staff', icon: '👥' },
+    { id: 'admin', label: 'Admin', icon: '⚙️' },
+  ];
+
+  const validateForm = () => {
+    const errs = {};
+    
+    if (!name.trim()) {
+      errs.name = 'Full name is required';
+    } else if (!validation.validateName(name).isValid) {
+      errs.name = validation.validateName(name).error;
+    }
+    
+    if (!email.trim()) {
+      errs.email = 'Email is required';
+    } else if (!validation.validateEmail(email).isValid) {
+      errs.email = 'Please enter a valid email';
+    }
+
+    if (!password.trim()) {
+      errs.password = 'Password is required';
+    } else if (password.length < 6) {
+      errs.password = 'Password must be at least 6 characters';
+    }
+
+    if (!role) {
+      errs.role = 'Please select a role';
+    }
+    
+    return errs;
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const errs = validateForm();
     
-    if (!username || !password || !role) {
-      setError('All fields are required');
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
       return;
     }
 
-    // Store login data in sessionStorage
-    sessionStorage.setItem('user', JSON.stringify({ username, role }));
+    setIsLoading(true);
+    setErrors({});
+
+    // Simulate login API call
+    setTimeout(() => {
+      const result = loginUser(name, password, role);
+      
+      if (result && result.success) {
+        // Save user info to sessionStorage for profile access
+        sessionStorage.setItem('userName', name);
+        sessionStorage.setItem('userEmail', email);
+        
+        // Navigate based on role
+        const dashboardMap = {
+          patient: '/patient-dashboard',
+          doctor: '/doctor-dashboard',
+          staff: '/staff-dashboard',
+          admin: '/admin-dashboard',
+        };
+        navigate(dashboardMap[role] || '/patient-dashboard', { replace: true });
+      } else {
+        setErrors({ submit: result?.error || 'Login failed. Please try again.' });
+      }
+      setIsLoading(false);
+    }, 500);
+  };
+
+  const handleChange = (e) => {
+    const { name: fieldName, value } = e.target;
+    if (fieldName === 'name') setName(value);
+    else if (fieldName === 'email') setEmail(value);
+    else if (fieldName === 'password') setPassword(value);
+    else if (fieldName === 'role') setRole(value);
     
-    // Navigate to respective dashboard
-    const dashboardRoutes = {
-      admin: '/admin-dashboard',
-      doctor: '/doctor-dashboard',
-      staff: '/staff-dashboard',
-      patient: '/patient-dashboard'
-    };
-    
-    navigate(dashboardRoutes[role]);
+    if (errors[fieldName]) {
+      setErrors(prev => ({ ...prev, [fieldName]: '' }));
+    }
   };
 
   return (
@@ -46,9 +111,9 @@ export default function Login() {
         </div>
 
         {/* Error Message */}
-        {error && (
+        {errors.submit && (
           <div className="mb-4 p-3 bg-red-900/30 border border-red-500 text-red-200 rounded-lg text-sm">
-            {error}
+            {errors.submit}
           </div>
         )}
 
@@ -56,70 +121,161 @@ export default function Login() {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className="block text-sm font-semibold text-slate-200 mb-2">
-              Email Address
+              Full Name <span className="text-red-400">*</span>
             </label>
             <input
               type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-4 py-3 bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent rounded-lg transition"
-              placeholder="doctor@hospital.com"
+              name="name"
+              value={name}
+              onChange={handleChange}
+              disabled={isLoading}
+              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${
+                errors.name
+                  ? 'border-red-500/50 bg-red-900/20 text-white'
+                  : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
+              }`}
+              placeholder="Dr. John Smith"
               required
             />
+            {errors.name && <p className="text-red-400 text-sm mt-1">{errors.name}</p>}
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-slate-200 mb-2">
-              Password
+              Email Address <span className="text-red-400">*</span>
             </label>
-            <div className="relative">
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent rounded-lg transition"
-                placeholder="••••••••"
-                required
-              />
-              <svg className="absolute right-3 top-3.5 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-200 mb-2">
-              Select Role
-            </label>
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="w-full px-4 py-3 bg-slate-700 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent rounded-lg transition appearance-none cursor-pointer"
+            <input
+              type="email"
+              name="email"
+              value={email}
+              onChange={handleChange}
+              disabled={isLoading}
+              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${
+                errors.email
+                  ? 'border-red-500/50 bg-red-900/20 text-white'
+                  : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
+              }`}
+              placeholder="john@hospital.com"
               required
-            >
-              <option value="">Choose your role</option>
-              <option value="admin">Admin</option>
-              <option value="doctor">Doctor</option>
-              <option value="staff">Staff</option>
-              <option value="patient">Patient</option>
-            </select>
+            />
+            {errors.email && <p className="text-red-400 text-sm mt-1">{errors.email}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-slate-200 mb-2">
+              Password <span className="text-red-400">*</span>
+            </label>
+            <input
+              type="password"
+              name="password"
+              value={password}
+              onChange={handleChange}
+              disabled={isLoading}
+              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${
+                errors.password
+                  ? 'border-red-500/50 bg-red-900/20 text-white'
+                  : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
+              }`}
+              placeholder="Enter your password"
+              required
+            />
+            {errors.password && <p className="text-red-400 text-sm mt-1">{errors.password}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-slate-200 mb-3">
+              Select Your Role <span className="text-red-400">*</span>
+            </label>
+            <div className={`grid grid-cols-2 gap-2 p-2 rounded-lg border-2 transition-all ${
+              errors.role
+                ? 'border-red-500/50 bg-red-900/20'
+                : 'border-slate-600/50 bg-slate-700/30'
+            }`}>
+              {roles.map((r) => (
+                <label
+                  key={r.id}
+                  className={`flex items-center gap-2 p-3 rounded-lg cursor-pointer transition-all ${
+                    role === r.id
+                      ? 'bg-cyan-500/30 border-2 border-cyan-500'
+                      : 'bg-slate-600/20 border-2 border-transparent hover:border-cyan-400/50'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="role"
+                    value={r.id}
+                    checked={role === r.id}
+                    onChange={handleChange}
+                    disabled={isLoading}
+                    className="w-4 h-4 accent-cyan-500 cursor-pointer"
+                  />
+                  <span className="text-lg">{r.icon}</span>
+                  <span className="text-sm font-medium text-slate-100">{r.label}</span>
+                </label>
+              ))}
+            </div>
+            {errors.role && <p className="text-red-400 text-sm mt-1">{errors.role}</p>}
           </div>
 
           <div className="flex items-center justify-between pt-2">
             <label className="flex items-center">
               <input type="checkbox" className="w-4 h-4 bg-slate-700 border border-slate-600 rounded cursor-pointer accent-cyan-500" />
-              <span className="ml-2 text-sm text-slate-300">Remember me</span>
+              <span className="ml-2 text-sm text-slate-300">Keep me signed in</span>
             </label>
-            <a href="#" className="text-sm text-cyan-400 hover:text-cyan-300 transition">Forgot password?</a>
           </div>
 
           <button
             type="submit"
-            className="w-full py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-semibold rounded-lg hover:from-cyan-600 hover:to-cyan-700 hover:shadow-glow transform hover:-translate-y-0.5 transition duration-200 mt-6"
+            disabled={isLoading}
+            className="w-full py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-semibold rounded-lg hover:from-cyan-600 hover:to-cyan-700 hover:shadow-glow transform hover:-translate-y-0.5 transition duration-200 mt-6 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
-            Sign In
+            {isLoading ? (
+              <>
+                <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Signing in...
+              </>
+            ) : (
+              'Sign In'
+            )}
           </button>
+
+          {/* Demo Info */}
+          <div className="p-3 bg-cyan-900/20 border border-cyan-700/30 rounded-lg mt-4">
+            <p className="text-xs text-slate-400 mb-2">Demo credentials:</p>
+            <div className="space-y-1 text-xs">
+              <div>
+                <code className="text-cyan-300">👤 Patient</code>
+                <br />
+                <code className="text-cyan-300">Email: patient@medical.com</code>
+                <br />
+                <code className="text-cyan-300">Password: password123</code>
+              </div>
+              <div className="pt-1 border-t border-cyan-500/20 mt-1">
+                <code className="text-cyan-300">👨‍⚕️ Doctor</code>
+                <br />
+                <code className="text-cyan-300">Email: doctor@medical.com</code>
+                <br />
+                <code className="text-cyan-300">Password: password123</code>
+              </div>
+              <div className="pt-1 border-t border-cyan-500/20 mt-1">
+                <code className="text-cyan-300">👥 Staff</code>
+                <br />
+                <code className="text-cyan-300">Email: staff@medical.com</code>
+                <br />
+                <code className="text-cyan-300">Password: password123</code>
+              </div>
+              <div className="pt-1 border-t border-cyan-500/20 mt-1">
+                <code className="text-cyan-300">⚙️ Admin</code>
+                <br />
+                <code className="text-cyan-300">Email: admin@medical.com</code>
+                <br />
+                <code className="text-cyan-300">Password: password123</code>
+              </div>
+            </div>
+          </div>
         </form>
       </div>
     </div>

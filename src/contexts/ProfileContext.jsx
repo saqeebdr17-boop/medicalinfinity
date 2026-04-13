@@ -19,6 +19,25 @@ export const ProfileProvider = ({ children }) => {
     useEffect(() => {
         const loadProfile = () => {
             try {
+                // First check if user just logged in (sessionStorage has login data)
+                const sessionName = sessionStorage.getItem('userName');
+                const sessionEmail = sessionStorage.getItem('userEmail');
+                
+                if (sessionName || sessionEmail) {
+                    // User just logged in - use login credentials
+                    const loginProfile = {
+                        name: sessionName || '',
+                        email: sessionEmail || '',
+                        phone: localStorage.getItem('userPhone') || '+91 9191 9191 91',
+                        profileImage: localStorage.getItem('userProfileImage') || null
+                    };
+                    setProfile(loginProfile);
+                    // Save to localStorage for persistence
+                    localStorage.setItem('userProfile', JSON.stringify(loginProfile));
+                    return;
+                }
+                
+                // Otherwise try loading from localStorage
                 const savedProfile = localStorage.getItem('userProfile');
                 if (savedProfile) {
                     const parsedProfile = JSON.parse(savedProfile);

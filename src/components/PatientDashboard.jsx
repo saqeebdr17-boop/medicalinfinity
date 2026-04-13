@@ -37,20 +37,20 @@ export default function PatientDashboard() {
   ]);
 
   const [newAlert, setNewAlert] = useState({ title: '', message: '', severity: 'NORMAL' });
-  
+
   const [exportStatus, setExportStatus] = useState('Ready to Request');
   const [exportHistory, setExportHistory] = useState([
-    { 
-      id: 1, 
-      date: '2024-03-10', 
-      status: 'Ready for Download', 
+    {
+      id: 1,
+      date: '2024-03-10',
+      status: 'Ready for Download',
       statusColor: '#10b981',
       statusBg: '#d1fae5'
     },
-    { 
-      id: 2, 
-      date: '2024-02-15', 
-      status: 'Request Failed', 
+    {
+      id: 2,
+      date: '2024-02-15',
+      status: 'Request Failed',
       statusColor: '#ef4444',
       statusBg: '#fee2e2'
     }
@@ -72,11 +72,11 @@ export default function PatientDashboard() {
     };
     setExportHistory([newExport, ...exportHistory]);
     setExportStatus('Request Submitted');
-    
+
     // Simulate processing delay
     setTimeout(() => {
-      setExportHistory(prev => prev.map(item => 
-        item.id === newExport.id 
+      setExportHistory(prev => prev.map(item =>
+        item.id === newExport.id
           ? { ...item, status: 'Ready for Download', statusColor: '#10b981', statusBg: '#d1fae5' }
           : item
       ));
@@ -214,7 +214,7 @@ export default function PatientDashboard() {
         {/* Alerts Section */}
         <section className="mt-8" role="region" aria-label="Health alerts">
           <h2 className="text-2xl font-bold text-white mb-4">Health Alerts</h2>
-          
+
           {/* Create Alert Form */}
           <div className="card-hover bg-slate-800 rounded-lg border border-slate-700 p-6 mb-6" role="region" aria-label="Create test alert form">
             <h3 className="text-lg font-semibold text-white mb-4">Create Test Alert</h3>
@@ -311,9 +311,9 @@ export default function PatientDashboard() {
               <p className="text-slate-300 text-sm sm:text-base">Request a complete export of your medical data. This may take a few minutes to process.</p>
             </div>
             <div className="flex-shrink-0">
-              <span 
-                className="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap" 
-                style={{ 
+              <span
+                className="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap"
+                style={{
                   backgroundColor: exportStatus === 'Ready to Request' ? '#d1fae5' : '#fef3c7',
                   color: exportStatus === 'Ready to Request' ? '#065f46' : '#92400e'
                 }}
@@ -327,7 +327,7 @@ export default function PatientDashboard() {
             onClick={handleRequestDataExport}
             disabled={exportStatus !== 'Ready to Request'}
             className="w-full sm:w-auto px-6 py-3 sm:py-4 rounded-lg font-semibold transition text-white mb-8 focus:outline-none focus:ring-2 focus:ring-cyan-500 active:opacity-90"
-            style={{ 
+            style={{
               backgroundColor: exportStatus === 'Ready to Request' ? '#0891b2' : '#6b7280',
               cursor: exportStatus === 'Ready to Request' ? 'pointer' : 'not-allowed',
               opacity: exportStatus === 'Ready to Request' ? 1 : 0.6
@@ -371,9 +371,9 @@ export default function PatientDashboard() {
                       <tr key={item.id} style={{ backgroundColor: '#1a2638', borderBottom: '1px solid #334155' }} className="hover:bg-slate-700/50 transition">
                         <td className="px-4 sm:px-6 py-4 text-slate-300">{item.date}</td>
                         <td className="px-4 sm:px-6 py-4">
-                          <span 
+                          <span
                             className="px-3 py-1 rounded-full text-xs font-semibold inline-block"
-                            style={{ 
+                            style={{
                               backgroundColor: item.statusBg,
                               color: item.statusColor
                             }}
