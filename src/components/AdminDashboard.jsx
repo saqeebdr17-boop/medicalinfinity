@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { useProfile } from '../contexts/ProfileContext';
-import { clearUserData } from '../utils/userDataManager';
+import { useUser } from '../contexts/UserContext';
 import Navbar from './Navbar';
 import { Activity, CalendarDays, Users, ShieldCheck, BarChart3, FileText } from 'lucide-react';
 import HealthMetricsChart from './HealthMetricsChart';
@@ -57,10 +56,13 @@ const badgeStyles = {
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
-  const { profile } = useProfile();
+  const { user } = useUser();
 
   const handleLogout = () => {
-    clearUserData();
+    sessionStorage.removeItem('user');
+    sessionStorage.removeItem('userName');
+    sessionStorage.removeItem('userEmail');
+    sessionStorage.removeItem('userRole');
     navigate('/');
   };
 
@@ -80,7 +82,7 @@ export default function AdminDashboard() {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.3em] text-primary-500" aria-label="Page type">Admin Dashboard</p>
-              <h1 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">Welcome back, {profile.name || 'Admin'}!</h1>
+              <h1 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">Welcome back, {user.name || 'Admin'}!</h1>
               <p className="mt-2 max-w-2xl text-xs sm:text-sm text-foreground-secondary">A clear summary of patient flow, resource status, and live clinical insights for your team.</p>
             </div>
             <button
@@ -224,7 +226,7 @@ export default function AdminDashboard() {
           {/* Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" role="region" aria-label="Analytics charts">
             {/* Critical Alerts Management */}
-           <AlertsTrendChart data={{
+            <AlertsTrendChart data={{
               weeks: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
               alerts: [24, 28, 22, 32],
               threshold: [25, 25, 25, 25]

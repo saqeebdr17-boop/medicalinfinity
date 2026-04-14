@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loginUser } from '../utils/userAuth';
 import { validation } from '../utils/profileValidation';
+import { useUser } from '../contexts/UserContext';
 import logo from '../images/logo.png';
 
 export default function Login() {
@@ -12,6 +13,7 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { initializeFromLogin } = useUser();
 
   const roles = [
     { id: 'patient', label: 'Patient', icon: '👤' },
@@ -22,13 +24,13 @@ export default function Login() {
 
   const validateForm = () => {
     const errs = {};
-    
+
     if (!name.trim()) {
       errs.name = 'Full name is required';
     } else if (!validation.validateName(name).isValid) {
       errs.name = validation.validateName(name).error;
     }
-    
+
     if (!email.trim()) {
       errs.email = 'Email is required';
     } else if (!validation.validateEmail(email).isValid) {
@@ -44,14 +46,14 @@ export default function Login() {
     if (!role) {
       errs.role = 'Please select a role';
     }
-    
+
     return errs;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const errs = validateForm();
-    
+
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
@@ -63,12 +65,21 @@ export default function Login() {
     // Simulate login API call
     setTimeout(() => {
       const result = loginUser(name, password, role);
-      
+
       if (result && result.success) {
         // Save user info to sessionStorage for profile access
         sessionStorage.setItem('userName', name);
         sessionStorage.setItem('userEmail', email);
-        
+        sessionStorage.setItem('userRole', role);
+        sessionStorage.setItem('user', JSON.stringify({ username: name, email, role }));
+
+        // Initialize UserContext with login data
+        initializeFromLogin({
+          name,
+          email,
+          role,
+        });
+
         // Navigate based on role
         const dashboardMap = {
           patient: '/patient-dashboard',
@@ -90,7 +101,7 @@ export default function Login() {
     else if (fieldName === 'email') setEmail(value);
     else if (fieldName === 'password') setPassword(value);
     else if (fieldName === 'role') setRole(value);
-    
+
     if (errors[fieldName]) {
       setErrors(prev => ({ ...prev, [fieldName]: '' }));
     }
@@ -103,7 +114,7 @@ export default function Login() {
         <div className="text-center mb-8">
           {/* <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-full mb-4 shadow-glow relative">
           </div> */}
-            <img src={logo} alt="Infinity Medical Technology" className="inline-flex items-center justify-center h-20 rounded-full shadow-lg" />
+          <img src={logo} alt="Infinity Medical Technology" className="inline-flex items-center justify-center h-20 rounded-full shadow-lg" />
           <h1 className="text-4xl font-bold text-white">Infinity</h1>
           <p className="text-cyan-400 mt-2 text-sm tracking-widest font-semibold">MEDICAL TECHNOLOGY</p>
           <p className="text-slate-300 mt-4 text-lg">Welcome Back</p>
@@ -129,11 +140,10 @@ export default function Login() {
               value={name}
               onChange={handleChange}
               disabled={isLoading}
-              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${
-                errors.name
-                  ? 'border-red-500/50 bg-red-900/20 text-white'
-                  : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
-              }`}
+              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${errors.name
+                ? 'border-red-500/50 bg-red-900/20 text-white'
+                : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
+                }`}
               placeholder="Dr. John Smith"
               required
             />
@@ -150,11 +160,10 @@ export default function Login() {
               value={email}
               onChange={handleChange}
               disabled={isLoading}
-              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${
-                errors.email
-                  ? 'border-red-500/50 bg-red-900/20 text-white'
-                  : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
-              }`}
+              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${errors.email
+                ? 'border-red-500/50 bg-red-900/20 text-white'
+                : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
+                }`}
               placeholder="john@hospital.com"
               required
             />
@@ -171,11 +180,10 @@ export default function Login() {
               value={password}
               onChange={handleChange}
               disabled={isLoading}
-              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${
-                errors.password
-                  ? 'border-red-500/50 bg-red-900/20 text-white'
-                  : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
-              }`}
+              className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${errors.password
+                ? 'border-red-500/50 bg-red-900/20 text-white'
+                : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
+                }`}
               placeholder="Enter your password"
               required
             />
@@ -186,19 +194,17 @@ export default function Login() {
             <label className="block text-sm font-semibold text-slate-200 mb-3">
               Select Your Role <span className="text-red-400">*</span>
             </label>
-            <div className={`grid grid-cols-2 gap-2 p-2 rounded-lg border-2 transition-all ${
-              errors.role
-                ? 'border-red-500/50 bg-red-900/20'
-                : 'border-slate-600/50 bg-slate-700/30'
-            }`}>
+            <div className={`grid grid-cols-2 gap-2 p-2 rounded-lg border-2 transition-all ${errors.role
+              ? 'border-red-500/50 bg-red-900/20'
+              : 'border-slate-600/50 bg-slate-700/30'
+              }`}>
               {roles.map((r) => (
                 <label
                   key={r.id}
-                  className={`flex items-center gap-2 p-3 rounded-lg cursor-pointer transition-all ${
-                    role === r.id
-                      ? 'bg-cyan-500/30 border-2 border-cyan-500'
-                      : 'bg-slate-600/20 border-2 border-transparent hover:border-cyan-400/50'
-                  }`}
+                  className={`flex items-center gap-2 p-3 rounded-lg cursor-pointer transition-all ${role === r.id
+                    ? 'bg-cyan-500/30 border-2 border-cyan-500'
+                    : 'bg-slate-600/20 border-2 border-transparent hover:border-cyan-400/50'
+                    }`}
                 >
                   <input
                     type="radio"

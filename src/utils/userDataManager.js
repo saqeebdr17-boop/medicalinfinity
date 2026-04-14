@@ -8,21 +8,21 @@
  * @returns {Object|null} User login info with name and email, or null
  */
 export const getUserLoginInfo = () => {
-  try {
-    const userName = sessionStorage.getItem('userName');
-    const userEmail = sessionStorage.getItem('userEmail');
-    
-    if (userName || userEmail) {
-      return {
-        name: userName || '',
-        email: userEmail || ''
-      };
+    try {
+        const userName = sessionStorage.getItem('userName');
+        const userEmail = sessionStorage.getItem('userEmail');
+
+        if (userName || userEmail) {
+            return {
+                name: userName || '',
+                email: userEmail || ''
+            };
+        }
+        return null;
+    } catch (error) {
+        console.error('Error retrieving user login info:', error);
+        return null;
     }
-    return null;
-  } catch (error) {
-    console.error('Error retrieving user login info:', error);
-    return null;
-  }
 };
 
 /**
@@ -31,46 +31,46 @@ export const getUserLoginInfo = () => {
  * @param {string} email - User's email address
  */
 export const saveUserLoginInfo = (name, email) => {
-  try {
-    sessionStorage.setItem('userName', name);
-    sessionStorage.setItem('userEmail', email);
-    return true;
-  } catch (error) {
-    console.error('Error saving user login info:', error);
-    return false;
-  }
+    try {
+        sessionStorage.setItem('userName', name);
+        sessionStorage.setItem('userEmail', email);
+        return true;
+    } catch (error) {
+        console.error('Error saving user login info:', error);
+        return false;
+    }
 };
 export const clearUserData = () => {
-  try {
-    // Clear localStorage
-    localStorage.removeItem('user');
-    localStorage.removeItem('userProfile');
-    localStorage.removeItem('authToken');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('userPreferences');
-    localStorage.removeItem('userAlerts');
-    
-    // Clear sessionStorage
-    sessionStorage.removeItem('user');
-    sessionStorage.removeItem('userProfile');
-    sessionStorage.removeItem('authToken');
-    sessionStorage.removeItem('currentSession');
-    sessionStorage.removeItem('userName');
-    sessionStorage.removeItem('userEmail');
-    
-    // Clear cookies if any exist
-    document.cookie.split(';').forEach(c => {
-      document.cookie = c
-        .replace(/^ +/, '')
-        .replace(/=.*/, `=;expires=${new Date().toUTCString()};path=/`);
-    });
-    
-    console.log('User data cleared successfully');
-    return true;
-  } catch (error) {
-    console.error('Error clearing user data:', error);
-    return false;
-  }
+    try {
+        // Clear localStorage
+        localStorage.removeItem('user');
+        localStorage.removeItem('userProfile');
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('refreshToken');
+        localStorage.removeItem('userPreferences');
+        localStorage.removeItem('userAlerts');
+
+        // Clear sessionStorage
+        sessionStorage.removeItem('user');
+        sessionStorage.removeItem('userProfile');
+        sessionStorage.removeItem('authToken');
+        sessionStorage.removeItem('currentSession');
+        sessionStorage.removeItem('userName');
+        sessionStorage.removeItem('userEmail');
+
+        // Clear cookies if any exist
+        document.cookie.split(';').forEach(c => {
+            document.cookie = c
+                .replace(/^ +/, '')
+                .replace(/=.*/, `=;expires=${new Date().toUTCString()};path=/`);
+        });
+
+        console.log('User data cleared successfully');
+        return true;
+    } catch (error) {
+        console.error('Error clearing user data:', error);
+        return false;
+    }
 };
 
 /**
@@ -78,13 +78,13 @@ export const clearUserData = () => {
  * @param {Object} userData - User data to save
  */
 export const saveUserData = (userData) => {
-  try {
-    localStorage.setItem('user', JSON.stringify(userData));
-    return true;
-  } catch (error) {
-    console.error('Error saving user data:', error);
-    return false;
-  }
+    try {
+        localStorage.setItem('user', JSON.stringify(userData));
+        return true;
+    } catch (error) {
+        console.error('Error saving user data:', error);
+        return false;
+    }
 };
 
 /**
@@ -92,13 +92,13 @@ export const saveUserData = (userData) => {
  * @returns {Object|null} User data or null if not found
  */
 export const getUserData = () => {
-  try {
-    const userData = localStorage.getItem('user');
-    return userData ? JSON.parse(userData) : null;
-  } catch (error) {
-    console.error('Error retrieving user data:', error);
-    return null;
-  }
+    try {
+        const userData = localStorage.getItem('user');
+        return userData ? JSON.parse(userData) : null;
+    } catch (error) {
+        console.error('Error retrieving user data:', error);
+        return null;
+    }
 };
 
 /**
@@ -106,13 +106,13 @@ export const getUserData = () => {
  * @param {Object} preferences - User preferences to save
  */
 export const saveUserPreferences = (preferences) => {
-  try {
-    localStorage.setItem('userPreferences', JSON.stringify(preferences));
-    return true;
-  } catch (error) {
-    console.error('Error saving user preferences:', error);
-    return false;
-  }
+    try {
+        localStorage.setItem('userPreferences', JSON.stringify(preferences));
+        return true;
+    } catch (error) {
+        console.error('Error saving user preferences:', error);
+        return false;
+    }
 };
 
 /**
@@ -120,13 +120,13 @@ export const saveUserPreferences = (preferences) => {
  * @returns {Object|null} User preferences or null if not found
  */
 export const getUserPreferences = () => {
-  try {
-    const preferences = localStorage.getItem('userPreferences');
-    return preferences ? JSON.parse(preferences) : null;
-  } catch (error) {
-    console.error('Error retrieving user preferences:', error);
-    return null;
-  }
+    try {
+        const preferences = localStorage.getItem('userPreferences');
+        return preferences ? JSON.parse(preferences) : null;
+    } catch (error) {
+        console.error('Error retrieving user preferences:', error);
+        return null;
+    }
 };
 
 /**
@@ -134,9 +134,9 @@ export const getUserPreferences = () => {
  * @returns {boolean} True if user is logged in
  */
 export const isUserLoggedIn = () => {
-  const authToken = localStorage.getItem('authToken');
-  const userData = getUserData();
-  return !!(authToken && userData);
+    const authToken = localStorage.getItem('authToken');
+    const userData = getUserData();
+    return !!(authToken && userData);
 };
 
 /**
@@ -144,13 +144,13 @@ export const isUserLoggedIn = () => {
  * @param {string} token - Auth token to save
  */
 export const saveAuthToken = (token) => {
-  try {
-    localStorage.setItem('authToken', token);
-    return true;
-  } catch (error) {
-    console.error('Error saving auth token:', error);
-    return false;
-  }
+    try {
+        localStorage.setItem('authToken', token);
+        return true;
+    } catch (error) {
+        console.error('Error saving auth token:', error);
+        return false;
+    }
 };
 
 /**
@@ -158,10 +158,10 @@ export const saveAuthToken = (token) => {
  * @returns {string|null} Auth token or null if not found
  */
 export const getAuthToken = () => {
-  try {
-    return localStorage.getItem('authToken');
-  } catch (error) {
-    console.error('Error retrieving auth token:', error);
-    return null;
-  }
+    try {
+        return localStorage.getItem('authToken');
+    } catch (error) {
+        console.error('Error retrieving auth token:', error);
+        return null;
+    }
 };

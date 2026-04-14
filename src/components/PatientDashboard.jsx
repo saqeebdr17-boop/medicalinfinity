@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './Navbar';
 import { useNavigate } from 'react-router-dom';
+import { useUser } from '../contexts/UserContext';
 import HealthMetricsChart from './HealthMetricsChart';
 import RiskDistributionChart from './RiskDistributionChart';
 import MetricsStatusCards from './MetricsStatusCards';
@@ -9,6 +10,7 @@ import AlertsTrendChart from './AlertsTrendChart';
 
 export default function PatientDashboard() {
   const navigate = useNavigate();
+  const { user, getInitials } = useUser();
   const [alerts, setAlerts] = useState([
     {
       id: 1,
@@ -125,8 +127,17 @@ export default function PatientDashboard() {
       <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <section className="mb-8" role="region" aria-label="Welcome section">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">Welcome Patient</h1>
-          <p className="text-slate-400 mt-2 text-sm sm:text-base">Manage your health and appointments</p>
+          <div className="flex items-center gap-4 mb-4">
+            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+              <span className="text-2xl font-bold text-white">{getInitials()}</span>
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
+                Welcome, {user.name || 'Patient'}!
+              </h1>
+              <p className="text-slate-400 mt-2 text-sm sm:text-base">Manage your health and appointments</p>
+            </div>
+          </div>
         </section>
 
         {/* Quick Stats */}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { UserProvider } from './contexts/UserContext';
 import { ProfileProvider } from './contexts/ProfileContext';
 import Login from './components/Login';
 import AdminDashboard from './components/AdminDashboard';
@@ -20,16 +21,17 @@ function ProtectedRoute({ children }) {
 export default function App() {
   return (
     <ThemeProvider>
-      <ProfileProvider>
-        <Router>
-          <a
-            href="#main-content"
-            className="absolute -top-20 left-4 z-50 rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-900 opacity-0 transition-all duration-200 focus:top-4 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-          >
-            Skip to main content
-          </a>
-          <div className="App page-shell" id="app-root">
-            <main id="main-content" role="main" tabIndex={-1} className="app-page-content" aria-label="Application main content">
+      <UserProvider>
+        <ProfileProvider>
+          <Router>
+            <a
+              href="#main-content"
+              className="absolute -top-20 left-4 z-50 rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-900 opacity-0 transition-all duration-200 focus:top-4 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+            >
+              Skip to main content
+            </a>
+            <div className="App page-shell" id="app-root">
+              <main id="main-content" role="main" tabIndex={-1} className="app-page-content" aria-label="Application main content">
               <Routes>
                 <Route path="/" element={<Login />} />
                 <Route
@@ -101,7 +103,8 @@ export default function App() {
             </main>
           </div>
         </Router>
-      </ProfileProvider>
+        </ProfileProvider>
+      </UserProvider>
     </ThemeProvider>
   );
 }

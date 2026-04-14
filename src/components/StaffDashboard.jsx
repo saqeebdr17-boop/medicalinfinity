@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from './Navbar';
 import { useNavigate } from 'react-router-dom';
+import { useUser } from '../contexts/UserContext';
 import HealthMetricsChart from './HealthMetricsChart';
 import RiskDistributionChart from './RiskDistributionChart';
 import MetricsStatusCards from './MetricsStatusCards';
@@ -9,9 +10,13 @@ import AlertsTrendChart from './AlertsTrendChart';
 
 export default function StaffDashboard() {
   const navigate = useNavigate();
+  const { user } = useUser();
 
   const handleLogout = () => {
     sessionStorage.removeItem('user');
+    sessionStorage.removeItem('userName');
+    sessionStorage.removeItem('userEmail');
+    sessionStorage.removeItem('userRole');
     navigate('/');
   };
 
@@ -23,7 +28,7 @@ export default function StaffDashboard() {
       <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <section className="mb-8" role="region" aria-label="Welcome section">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">Welcome Staff</h1>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">Welcome, {user.name || 'Staff'}!</h1>
           <p className="text-slate-400 mt-2 text-sm sm:text-base">Manage patient registrations and records</p>
         </section>
 

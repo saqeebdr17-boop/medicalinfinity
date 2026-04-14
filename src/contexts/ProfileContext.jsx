@@ -22,7 +22,7 @@ export const ProfileProvider = ({ children }) => {
                 // First check if user just logged in (sessionStorage has login data)
                 const sessionName = sessionStorage.getItem('userName');
                 const sessionEmail = sessionStorage.getItem('userEmail');
-                
+
                 if (sessionName || sessionEmail) {
                     // User just logged in - use login credentials
                     const loginProfile = {
@@ -36,7 +36,7 @@ export const ProfileProvider = ({ children }) => {
                     localStorage.setItem('userProfile', JSON.stringify(loginProfile));
                     return;
                 }
-                
+
                 // Otherwise try loading from localStorage
                 const savedProfile = localStorage.getItem('userProfile');
                 if (savedProfile) {

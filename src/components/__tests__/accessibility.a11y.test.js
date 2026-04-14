@@ -20,7 +20,7 @@ const AppWrapper = ({ children }) => (
 );
 
 describe('Accessibility - WCAG 2.1 AA Compliance', () => {
-  
+
   describe('AdminDashboard Accessibility', () => {
     it('should not have any accessibility violations', async () => {
       const { container } = render(
@@ -38,10 +38,10 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const main = container.querySelector('main[id="main-content"]');
       expect(main).toBeInTheDocument();
-      
+
       const skipLink = container.querySelector('a.skip-to-main');
       expect(skipLink).toBeInTheDocument();
       expect(skipLink).toHaveAttribute('href', '#main-content');
@@ -53,7 +53,7 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const h1 = getByRole('heading', { level: 1 });
       expect(h1).toBeInTheDocument();
     });
@@ -64,10 +64,10 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const regions = container.querySelectorAll('[role="region"]');
       expect(regions.length).toBeGreaterThan(0);
-      
+
       regions.forEach((region) => {
         expect(region).toHaveAttribute('aria-label');
       });
@@ -79,7 +79,7 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const buttons = getByRole('button', { name: /sign out/i });
       expect(buttons).toBeInTheDocument();
       expect(buttons).toBeEnabled();
@@ -103,7 +103,7 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <PatientDashboard />
         </AppWrapper>
       );
-      
+
       const skipLink = container.querySelector('a.skip-to-main');
       expect(skipLink).toBeInTheDocument();
       expect(skipLink).toHaveAttribute('tabIndex', '0');
@@ -115,7 +115,7 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <PatientDashboard />
         </AppWrapper>
       );
-      
+
       const liveRegions = container.querySelectorAll('[aria-live]');
       expect(liveRegions.length).toBeGreaterThan(0);
     });
@@ -126,10 +126,10 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <PatientDashboard />
         </AppWrapper>
       );
-      
+
       const lists = container.querySelectorAll('[role="list"]');
       expect(lists.length).toBeGreaterThan(0);
-      
+
       const listItems = container.querySelectorAll('[role="listitem"]');
       expect(listItems.length).toBeGreaterThan(0);
     });
@@ -182,10 +182,10 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const buttons = container.querySelectorAll('button');
       expect(buttons.length).toBeGreaterThan(0);
-      
+
       buttons.forEach((button) => {
         expect(button).toHaveAttribute('type');
       });
@@ -199,14 +199,14 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <PatientDashboard />
         </AppWrapper>
       );
-      
+
       const inputs = container.querySelectorAll('input, select, textarea');
       expect(inputs.length).toBeGreaterThan(0);
-      
+
       inputs.forEach((input) => {
-        const hasLabel = input.getAttribute('aria-label') || 
-                        input.getAttribute('placeholder') ||
-                        container.querySelector(`label[for="${input.id}"]`);
+        const hasLabel = input.getAttribute('aria-label') ||
+          input.getAttribute('placeholder') ||
+          container.querySelector(`label[for="${input.id}"]`);
         expect(hasLabel).toBeTruthy();
       });
     });
@@ -219,7 +219,7 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const svgs = container.querySelectorAll('svg');
       svgs.forEach((svg) => {
         // Check if the parent is not a button or link
@@ -238,7 +238,7 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const interactiveElements = container.querySelectorAll('button, a, input, select, textarea, [tabindex]');
       expect(interactiveElements.length).toBeGreaterThan(0);
     });
@@ -249,7 +249,7 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const skipLink = container.querySelector('.skip-to-main');
       expect(skipLink).toHaveAttribute('tabIndex', '0');
     });
@@ -262,10 +262,10 @@ describe('Accessibility - WCAG 2.1 AA Compliance', () => {
           <AdminDashboard />
         </AppWrapper>
       );
-      
+
       const main = container.querySelector('main');
       expect(main).toBeInTheDocument();
-      
+
       const sections = container.querySelectorAll('section[role="region"]');
       expect(sections.length).toBeGreaterThan(0);
     });

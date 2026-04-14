@@ -2,14 +2,28 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { LayoutDashboard, Users, HeartPulse, FileText, Settings, LogOut, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { useUser } from '../contexts/UserContext';
 import ThemeToggle from './ThemeToggle';
 import logo from '../images/logo.png';
 
 export default function Navbar({ onLogout }) {
-  const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+  const { user, getInitials } = useUser();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+
+  // Generate avatar color based on name
+  const getAvatarColor = () => {
+    const colors = [
+      'from-blue-500 to-cyan-500',
+      'from-purple-500 to-pink-500',
+      'from-green-500 to-emerald-500',
+      'from-yellow-500 to-orange-500',
+      'from-red-500 to-pink-500',
+    ];
+    const charCode = (user.name || 'U').charCodeAt(0);
+    return colors[charCode % colors.length];
+  };
 
   return (
     <>
@@ -32,6 +46,17 @@ export default function Navbar({ onLogout }) {
             </div>
 
             <div className="flex items-center gap-3">
+              {/* User Profile Display */}
+              <div className="flex items-center gap-3 px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700/50">
+                <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${getAvatarColor()} flex items-center justify-center`}>
+                  <span className="text-sm font-bold text-white">{getInitials()}</span>
+                </div>
+                <div className="hidden sm:block">
+                  <p className="text-sm font-semibold text-white">{user.name || 'User'}</p>
+                  <p className="text-xs text-slate-400">{user.role || 'patient'}</p>
+                </div>
+              </div>
+              
               <ThemeToggle />
               <button
                 type="button"
@@ -121,7 +146,8 @@ export default function Navbar({ onLogout }) {
                 <div className="p-6 border-t border-slate-800">
                   <div className="text-center">
                     <p className="text-slate-400 text-sm">Logged in as</p>
-                    <p className="text-white font-medium">{user.username || 'User'}</p>
+                    <p className="text-white font-medium">{user.name || 'User'}</p>
+                    <p className="text-xs text-slate-500 capitalize mt-1">{user.role || 'patient'}</p>
                   </div>
                 </div>
               </div>
