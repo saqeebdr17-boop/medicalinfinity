@@ -88,7 +88,7 @@ const ProfileForm = ({ profile, onUpdate, saveStatus, isLoading }) => {
             user.email !== originalData.email ||
             user.phone !== originalData.phone ||
             user.profileImage !== originalData.profileImage;
-        
+
         setHasChanges(hasAnyChanges);
     }, [user, originalData]);
 
@@ -359,11 +359,10 @@ const ProfileForm = ({ profile, onUpdate, saveStatus, isLoading }) => {
                     onChange={handleChange}
                     disabled={isSaving || isLoading}
                     placeholder="Enter your full name"
-                    className={`w-full px-4 py-3 rounded-xl border-2 transition-all duration-300 focus:outline-none bg-slate-700/50 text-white placeholder-slate-500 ${
-                        errors.name
+                    className={`w-full px-4 py-3 rounded-xl border-2 transition-all duration-300 focus:outline-none bg-slate-700/50 text-white placeholder-slate-500 ${errors.name
                             ? 'border-rose-500/50 bg-rose-900/20 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20'
                             : 'border-slate-600/50 hover:border-slate-500/50 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20'
-                    } ${isSaving || isLoading ? 'opacity-50 cursor-not-allowed' : 'group-hover:border-slate-500/50'}`}
+                        } ${isSaving || isLoading ? 'opacity-50 cursor-not-allowed' : 'group-hover:border-slate-500/50'}`}
                 />
                 {errors.name && (
                     <p className="text-sm text-rose-400 mt-2 flex items-center gap-2 animate-shake">
@@ -422,11 +421,10 @@ const ProfileForm = ({ profile, onUpdate, saveStatus, isLoading }) => {
                             disabled={isSaving || isLoading}
                             placeholder="+91 9876 5432 10"
                             maxLength={17}
-                            className={`w-full px-4 py-3 rounded-xl border-2 transition-all duration-300 focus:outline-none bg-slate-700/50 text-white placeholder-slate-500 ${
-                                errors.phone
+                            className={`w-full px-4 py-3 rounded-xl border-2 transition-all duration-300 focus:outline-none bg-slate-700/50 text-white placeholder-slate-500 ${errors.phone
                                     ? 'border-rose-500/50 bg-rose-900/20 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20'
                                     : 'border-slate-600/50 hover:border-slate-500/50 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/20'
-                            } ${isSaving || isLoading ? 'opacity-50 cursor-not-allowed' : 'group-hover:border-slate-500/50'}`}
+                                } ${isSaving || isLoading ? 'opacity-50 cursor-not-allowed' : 'group-hover:border-slate-500/50'}`}
                         />
                     </div>
                     {user.phone && !errors.phone && (
@@ -471,11 +469,10 @@ const ProfileForm = ({ profile, onUpdate, saveStatus, isLoading }) => {
                 <button
                     type="submit"
                     disabled={!hasChanges || isSaving || isLoading}
-                    className={`flex-1 px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
-                        hasChanges && !isSaving && !isLoading
+                    className={`flex-1 px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${hasChanges && !isSaving && !isLoading
                             ? 'bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white shadow-lg hover:shadow-xl hover:scale-105 active:scale-95'
                             : 'bg-slate-700/50 text-slate-400 cursor-not-allowed opacity-50'
-                    }`}
+                        }`}
                 >
                     {isSaving ? (
                         <>
@@ -499,11 +496,10 @@ const ProfileForm = ({ profile, onUpdate, saveStatus, isLoading }) => {
                     type="button"
                     onClick={handleCancel}
                     disabled={!hasChanges || isSaving || isLoading}
-                    className={`flex-1 px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
-                        hasChanges && !isSaving && !isLoading
+                    className={`flex-1 px-6 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${hasChanges && !isSaving && !isLoading
                             ? 'bg-slate-700 hover:bg-slate-600 text-white hover:scale-105 active:scale-95'
                             : 'bg-slate-700/50 text-slate-400 cursor-not-allowed opacity-50'
-                    }`}
+                        }`}
                 >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />

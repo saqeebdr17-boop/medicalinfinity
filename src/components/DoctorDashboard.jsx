@@ -21,11 +21,11 @@ export default function DoctorDashboard() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0f172a' }} role="application" aria-label="Doctor Dashboard">
+    <div className="w-full min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }} role="application" aria-label="Doctor Dashboard">
       <a href="#main-content" className="skip-to-main" tabIndex="0">Skip to main content</a>
       <Navbar onLogout={handleLogout} />
 
-      <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main id="main-content" className="w-full px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <section className="mb-8" role="region" aria-label="Welcome section">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">Welcome, {user.name || 'Doctor'}!</h1>

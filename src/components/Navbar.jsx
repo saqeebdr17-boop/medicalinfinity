@@ -28,32 +28,32 @@ export default function Navbar({ onLogout }) {
   return (
     <>
       <motion.nav
-        className="bg-slate-900 border-b border-slate-800 sticky top-0 z-40 shadow-soft-dark"
+        className="border-b sticky top-0 z-40 shadow-soft-dark transition-colors duration-300 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
         initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
         role="navigation"
         aria-label="Main navigation"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-4">
             <div className="flex items-center gap-3">
               <img src={logo} alt="Infinity Medical Technology" className="h-11 w-11 rounded-2xl shadow-lg" />
               <div>
-                <p className="text-white font-semibold text-lg">Infinity Medical Technology</p>
-                <p className="text-slate-400 text-sm">Secure clinical management platform</p>
+                <p className="text-slate-900 dark:text-white font-semibold text-lg">Infinity Medical Technology</p>
+                <p className="text-slate-600 dark:text-slate-400 text-sm">Secure clinical management platform</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
               {/* User Profile Display */}
-              <div className="flex items-center gap-3 px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700/50">
+              <div className="flex items-center gap-3 px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700/50">
                 <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${getAvatarColor()} flex items-center justify-center`}>
                   <span className="text-sm font-bold text-white">{getInitials()}</span>
                 </div>
                 <div className="hidden sm:block">
-                  <p className="text-sm font-semibold text-white">{user.name || 'User'}</p>
-                  <p className="text-xs text-slate-400">{user.role || 'patient'}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{user.name || 'User'}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{user.role || 'patient'}</p>
                 </div>
               </div>
 
@@ -109,7 +109,7 @@ export default function Navbar({ onLogout }) {
 
             {/* Sidebar */}
             <motion.aside
-              className="fixed top-0 right-0 h-full w-80 bg-slate-900 border-l border-slate-800 z-40 md:hidden shadow-xl"
+              className="fixed top-0 right-0 h-full w-80 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 z-40 md:hidden shadow-xl transition-colors duration-300"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -119,12 +119,12 @@ export default function Navbar({ onLogout }) {
             >
               <div className="flex flex-col h-full">
                 {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b border-slate-800">
-                  <h2 className="text-white font-semibold text-lg">Navigation</h2>
+                <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
+                  <h2 className="text-slate-900 dark:text-white font-semibold text-lg">Navigation</h2>
                   <button
                     type="button"
                     onClick={toggleSidebar}
-                    className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                    className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
                     aria-label="Close navigation menu"
                   >
                     <X className="w-5 h-5" />
@@ -143,11 +143,11 @@ export default function Navbar({ onLogout }) {
                 </nav>
 
                 {/* Footer */}
-                <div className="p-6 border-t border-slate-800">
+                <div className="p-6 border-t border-slate-200 dark:border-slate-800">
                   <div className="text-center">
-                    <p className="text-slate-400 text-sm">Logged in as</p>
-                    <p className="text-white font-medium">{user.name || 'User'}</p>
-                    <p className="text-xs text-slate-500 capitalize mt-1">{user.role || 'patient'}</p>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm">Logged in as</p>
+                    <p className="text-slate-900 dark:text-white font-medium">{user.name || 'User'}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-500 capitalize mt-1">{user.role || 'patient'}</p>
                   </div>
                 </div>
               </div>

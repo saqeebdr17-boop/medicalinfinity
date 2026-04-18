@@ -81,7 +81,7 @@ const PatientReport = () => {
     };
 
     return (
-        <div className="min-h-screen" style={{ backgroundColor: '#0f172a' }}>
+        <div className="min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
             <Navbar onLogout={handleLogout} />
 
             {/* Notification Toast */}
@@ -93,7 +93,7 @@ const PatientReport = () => {
             )}
 
             {/* Main Content */}
-            <div className="max-w-7xl mx-auto">
+            <div className="w-full px-4 sm:px-6 lg:px-8">
                 {view === 'dashboard' && (
                     <PatientReportDashboard
                         onViewReport={handleViewReport}

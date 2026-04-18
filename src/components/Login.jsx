@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { loginUser } from '../utils/userAuth';
 import { validation } from '../utils/profileValidation';
 import { useUser } from '../contexts/UserContext';
+import { useTheme } from '../contexts/ThemeContext';
 import logo from '../images/logo.png';
 
 export default function Login() {
@@ -12,8 +13,17 @@ export default function Login() {
   const [role, setRole] = useState('patient'); // Default role
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const [currentTeam, setCurrentTeam] = useState('main'); // Team state
+  const [showTeamMenu, setShowTeamMenu] = useState(false); // Team menu visibility
   const navigate = useNavigate();
   const { initializeFromLogin } = useUser();
+  const { isDarkMode, toggleTheme } = useTheme();
+
+  const teams = [
+    { id: 'main', label: 'Main Team', icon: '🏥' },
+    { id: 'secondary', label: 'Secondary Team', icon: '🔬' },
+    { id: 'urgent', label: 'Urgent Care', icon: '🚑' },
+  ];
 
   const roles = [
     { id: 'patient', label: 'Patient', icon: '👤' },
@@ -71,7 +81,8 @@ export default function Login() {
         sessionStorage.setItem('userName', name);
         sessionStorage.setItem('userEmail', email);
         sessionStorage.setItem('userRole', role);
-        sessionStorage.setItem('user', JSON.stringify({ username: name, email, role }));
+        sessionStorage.setItem('userTeam', currentTeam);
+        sessionStorage.setItem('user', JSON.stringify({ username: name, email, role, team: currentTeam }));
 
         // Initialize UserContext with login data
         initializeFromLogin({
@@ -108,22 +119,68 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-slate-800 rounded-xl shadow-2xl p-8 border border-slate-700">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center p-4 transition-colors duration-300">
+      <div className="w-full max-w-md bg-white dark:bg-slate-800 rounded-xl shadow-2xl p-8 border border-slate-200 dark:border-slate-700 transition-colors duration-300 relative">
+        {/* Theme Toggle & Team Switch Buttons */}
+        <div className="absolute top-4 right-4 flex items-center gap-2">
+          {/* Theme Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            className="flex items-center justify-center w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 hover:border-cyan-500 dark:hover:border-cyan-400 transition-all text-lg"
+            title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label="Toggle theme"
+          >
+            {isDarkMode ? '🌞' : '🌙'}
+          </button>
+
+          {/* Team Switch Button */}
+          <div className="relative">
+            <button
+              onClick={() => setShowTeamMenu(!showTeamMenu)}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 hover:border-cyan-500 dark:hover:border-cyan-400 transition-all text-sm font-medium text-slate-700 dark:text-slate-300"
+              title="Switch team"
+            >
+              <span className="text-lg">👥</span>
+              <span className="hidden sm:inline">{teams.find(t => t.id === currentTeam)?.label}</span>
+            </button>
+
+            {/* Team Dropdown Menu */}
+            {showTeamMenu && (
+              <div className="absolute top-12 right-0 bg-white dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 rounded-lg shadow-lg z-10 min-w-max">
+                {teams.map((team) => (
+                  <button
+                    key={team.id}
+                    onClick={() => {
+                      setCurrentTeam(team.id);
+                      setShowTeamMenu(false);
+                    }}
+                    className={`w-full px-4 py-2 text-left flex items-center gap-2 transition-all text-sm ${
+                      currentTeam === team.id
+                        ? 'bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 border-l-2 border-cyan-500'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-600'
+                    }`}
+                  >
+                    <span className="text-lg">{team.icon}</span>
+                    <span>{team.label}</span>
+                    {currentTeam === team.id && <span className="ml-auto">✓</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
         {/* Logo Section */}
         <div className="text-center mb-8">
-          {/* <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-full mb-4 shadow-glow relative">
-          </div> */}
           <img src={logo} alt="Infinity Medical Technology" className="inline-flex items-center justify-center h-20 rounded-full shadow-lg" />
-          <h1 className="text-4xl font-bold text-white">Infinity</h1>
-          <p className="text-cyan-400 mt-2 text-sm tracking-widest font-semibold">MEDICAL TECHNOLOGY</p>
-          <p className="text-slate-300 mt-4 text-lg">Welcome Back</p>
-          <p className="text-slate-400 text-sm">Sign in to access your secure dashboard</p>
+          <h1 className="text-4xl font-bold text-slate-900 dark:text-white">Infinity</h1>
+          <p className="text-cyan-600 dark:text-cyan-400 mt-2 text-sm tracking-widest font-semibold">MEDICAL TECHNOLOGY</p>
+          <p className="text-slate-700 dark:text-slate-300 mt-4 text-lg">Welcome Back</p>
+          <p className="text-slate-600 dark:text-slate-400 text-sm">Sign in to access your secure dashboard</p>
         </div>
 
         {/* Error Message */}
         {errors.submit && (
-          <div className="mb-4 p-3 bg-red-900/30 border border-red-500 text-red-200 rounded-lg text-sm">
+          <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-300 dark:border-red-500 text-red-800 dark:text-red-200 rounded-lg text-sm transition-colors duration-300">
             {errors.submit}
           </div>
         )}
@@ -131,8 +188,8 @@ export default function Login() {
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-semibold text-slate-200 mb-2">
-              Full Name <span className="text-red-400">*</span>
+            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+              Full Name <span className="text-red-500 dark:text-red-400">*</span>
             </label>
             <input
               type="text"
@@ -141,18 +198,18 @@ export default function Login() {
               onChange={handleChange}
               disabled={isLoading}
               className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none ${errors.name
-                ? 'border-red-500/50 bg-red-900/20 text-white'
-                : 'border-slate-600/50 bg-slate-700/30 text-white focus:border-cyan-500'
+                ? 'border-red-500 bg-red-50 dark:bg-red-900/20 text-slate-900 dark:text-white'
+                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:border-cyan-500'
                 }`}
               placeholder="Dr. John Smith"
               required
             />
-            {errors.name && <p className="text-red-400 text-sm mt-1">{errors.name}</p>}
+            {errors.name && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.name}</p>}
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-slate-200 mb-2">
-              Email Address <span className="text-red-400">*</span>
+            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
+              Email Address <span className="text-red-500 dark:text-red-400">*</span>
             </label>
             <input
               type="email"

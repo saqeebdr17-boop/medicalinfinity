@@ -16,7 +16,7 @@ export default function HealthMetricsChart({ data = [] }) {
   const maxValue = 130;
 
   return (
-    <div className="rounded-lg border p-6 mb-6" style={{ backgroundColor: '#1a2638', borderColor: '#334155' }} role="region" aria-label="Health metrics trends chart">
+    <div className="rounded-lg border p-6 mb-6 transition-colors duration-300" style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)' }} role="region" aria-label="Health metrics trends chart">
       <div className="flex items-center gap-2 mb-6">
         <span className="inline-block w-3 h-3 rounded-full" style={{ backgroundColor: '#10b981' }} aria-hidden="true"></span>
         <h3 className="text-xl font-semibold text-white">Health Metrics Trends</h3>

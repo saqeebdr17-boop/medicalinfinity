@@ -170,9 +170,9 @@ export default function InsightsWidget({ role = 'admin', maxCards = 4 }) {
     };
 
     return (
-        <div className="min-h-screen" style={{ backgroundColor: '#0f172a' }}>
+        <div className="w-full min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
             <Navbar onLogout={handleLogout} />
-            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" role="main">
+            <main className="w-full px-4 sm:px-6 lg:px-8 py-8" role="main">
                 <div className="w-full">
                     {/* Section Header */}
                     <div className="flex items-center gap-3 mb-6">

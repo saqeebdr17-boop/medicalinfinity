@@ -183,7 +183,7 @@ const PatientReportForm = ({ reportId = null, onSave, onCancel }) => {
     }
 
     return (
-        <div className="p-4 md:p-6 max-w-4xl mx-auto">
+        <div className="p-4 md:p-6 w-full px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-4 mb-6">
                 <button
                     onClick={onCancel}

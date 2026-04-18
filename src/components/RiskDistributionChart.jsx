@@ -20,7 +20,7 @@ export default function RiskDistributionChart({ data = null }) {
   const highAngle = (chartData.highRisk / total) * 360;
 
   return (
-    <div className="rounded-lg border p-6" style={{ backgroundColor: '#1a2638', borderColor: '#334155' }}>
+    <div className="rounded-lg border p-6 transition-colors duration-300" style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
       <div className="flex items-center gap-2 mb-6">
         <span className="inline-block w-3 h-3 rounded-full" style={{ backgroundColor: '#a855f7' }}></span>
         <h3 className="text-xl font-semibold text-white">Patient Risk Level Distribution</h3>

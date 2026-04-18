@@ -36,10 +36,10 @@ export default function PatientList() {
   const paginatedPatients = filteredPatients.slice(startIndex, startIndex + itemsPerPage);
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0f172a' }}>
+    <div className="w-full min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
       <Navbar onLogout={handleLogout} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">Patient Management</h1>

@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { validation } from '../utils/profileValidation';
-import ConfirmDialog from './ConfirmDialog';
+cimport ConfirmDialog from './ConfirmDialog';
 
 /**
  * ProfileImageUpload Component - Production Level
@@ -93,7 +93,7 @@ const ProfileImageUpload = ({ imageUrl, onImageChange, onImageRemove, userName =
                             alt={`${userName}'s profile`}
                             className="w-48 h-48 rounded-full object-cover border-4 border-slate-600 shadow-2xl ring-4 ring-slate-800 transition-all duration-300 group-hover:ring-blue-500/50"
                         />
-                        
+
                         {/* Image Overlay on Hover */}
                         <div className="absolute inset-0 rounded-full bg-black/0 group-hover:bg-black/20 transition-all duration-300" />
                     </div>
@@ -118,7 +118,7 @@ const ProfileImageUpload = ({ imageUrl, onImageChange, onImageRemove, userName =
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                         )}
-                        
+
                         {/* Tooltip */}
                         {hoveredButton === 'upload' && !loading && (
                             <div className="absolute bottom-full mb-3 bg-slate-900 text-white text-xs py-2 px-3 rounded-lg whitespace-nowrap shadow-lg border border-slate-700 animate-fade-in">
@@ -141,7 +141,7 @@ const ProfileImageUpload = ({ imageUrl, onImageChange, onImageRemove, userName =
                             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3m6 0h-12" />
                             </svg>
-                            
+
                             {/* Tooltip */}
                             {hoveredButton === 'remove' && !loading && (
                                 <div className="absolute bottom-full mb-3 bg-slate-900 text-white text-xs py-2 px-3 rounded-lg whitespace-nowrap shadow-lg border border-slate-700 animate-fade-in">

@@ -20,7 +20,7 @@ export default function TimeRangeFilter({ onSelectRange = () => {} }) {
   };
 
   return (
-    <div className="rounded-lg border p-4 mb-6" style={{ backgroundColor: '#495569', borderColor: '#64748b' }}>
+    <div className="rounded-lg border p-4 mb-6 transition-colors duration-300" style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}>
       <h3 className="text-white font-semibold mb-4">Time Range Filter</h3>
       <div className="flex flex-wrap gap-3">
         {ranges.map((range) => (

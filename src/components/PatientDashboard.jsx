@@ -120,11 +120,11 @@ export default function PatientDashboard() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0f172a' }} role="application" aria-label="Patient Dashboard">
+    <div className="w-full min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }} role="application" aria-label="Patient Dashboard">
       <a href="#main-content" className="skip-to-main" tabIndex="0">Skip to main content</a>
       <Navbar onLogout={handleLogout} />
 
-      <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main id="main-content" className="w-full px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <section className="mb-8" role="region" aria-label="Welcome section">
           <div className="flex items-center gap-4 mb-4">
