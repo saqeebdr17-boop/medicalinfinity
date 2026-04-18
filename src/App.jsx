@@ -32,77 +32,77 @@ export default function App() {
             </a>
             <div className="App page-shell" id="app-root">
               <main id="main-content" role="main" tabIndex={-1} className="app-page-content" aria-label="Application main content">
-              <Routes>
-                <Route path="/" element={<Login />} />
-                <Route
-                  path="/admin-dashboard"
-                  element={
-                    <ProtectedRoute>
-                      <AdminDashboard />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/doctor-dashboard"
-                  element={
-                    <ProtectedRoute>
-                      <DoctorDashboard />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/staff-dashboard"
-                  element={
-                    <ProtectedRoute>
-                      <StaffDashboard />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/patient-dashboard"
-                  element={
-                    <ProtectedRoute>
-                      <PatientDashboard />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/insights"
-                  element={
-                    <ProtectedRoute>
-                      <InsightsDashboard />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/patient-report"
-                  element={
-                    <ProtectedRoute>
-                      <PatientReport />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/profile"
-                  element={
-                    <ProtectedRoute>
-                      <Profile />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/patient-list"
-                  element={
-                    <ProtectedRoute>
-                      <PatientList />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </main>
-          </div>
-        </Router>
+                <Routes>
+                  <Route path="/" element={<Login />} />
+                  <Route
+                    path="/admin-dashboard"
+                    element={
+                      <ProtectedRoute>
+                        <AdminDashboard />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/doctor-dashboard"
+                    element={
+                      <ProtectedRoute>
+                        <DoctorDashboard />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/staff-dashboard"
+                    element={
+                      <ProtectedRoute>
+                        <StaffDashboard />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/patient-dashboard"
+                    element={
+                      <ProtectedRoute>
+                        <PatientDashboard />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/insights"
+                    element={
+                      <ProtectedRoute>
+                        <InsightsDashboard />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/patient-report"
+                    element={
+                      <ProtectedRoute>
+                        <PatientReport />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/profile"
+                    element={
+                      <ProtectedRoute>
+                        <Profile />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/patient-list"
+                    element={
+                      <ProtectedRoute>
+                        <PatientList />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </main>
+            </div>
+          </Router>
         </ProfileProvider>
       </UserProvider>
     </ThemeProvider>

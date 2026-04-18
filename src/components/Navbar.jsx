@@ -56,7 +56,7 @@ export default function Navbar({ onLogout }) {
                   <p className="text-xs text-slate-400">{user.role || 'patient'}</p>
                 </div>
               </div>
-              
+
               <ThemeToggle />
               <button
                 type="button"
